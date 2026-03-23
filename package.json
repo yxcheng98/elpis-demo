@@ -16,6 +16,6 @@
     "nodemon": "^3.1.14"
   },
   "dependencies": {
-    "@yxcheng/augustus": "^1.0.2"
+    "@yxcheng/augustus": "^1.0.3"
   }
 }
