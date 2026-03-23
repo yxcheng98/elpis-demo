@@ -1,4 +1,4 @@
-mian: 
+main: 
   push:
     - name: CI
       docker:
