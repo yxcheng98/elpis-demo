@@ -1,0 +1,29 @@
+mian: 
+  push:
+    - name: CI
+      docker:
+        image: node:18
+      services:
+        - docker
+      env:
+        DOCKER_IMAGE_NAME: 	elpis-demo
+        DOCKER_IMAGE_VERSION: ${CNB_BRANCH}-${CNB_COMMIT}
+        DOCKERFILE_PATH: ./publish/beta/Dockerfile
+        DOCKER_BUILD_CONTEXT: .
+      stages:
+        - name: 编译构建
+          script: npm install --production&&npm run build:prod
+        - name: docker login
+          script: >-
+            docker login yxcc98.tencentcloudcr.com --username 100020661867 --password eyJhbGciOiJSUzI1NiIsImtpZCI6IjU1N0M6SDRLVTpSN0dYOlpRWEI6NVNNUDpQNzZNOlVISzc6VlNFSTpNQkxHOjdQVlc6QVY3NTpVNlpZIn0.eyJvd25lclVpbiI6IjEwMDAyMDY2MTg2NyIsIm9wZXJhdG9yVWluIjoiMTAwMDIwNjYxODY3IiwiZXhwIjoxNzc0MjUxMzEwLCJuYmYiOjE3NzQyNDc3MTAsImlhdCI6MTc3NDI0NzcxMH0.X2K_MWiU7mX_JUg23N9KOa-swExcAC4LBhMXapSMX7bbptVX_gP7as4afWK6WPO9TfOcdaFGWlYNUDbq_9e6ioAgK7P-rXqhwkwUn-3N19NhGrZfYTUEt78wdYgblgPaPvbL1cO3Zxq2A6jF3dHiYGnvskoMcr28u0_WIw-lBYFJUEYoCTUxBp5jE00QxFpFBxtM075MixfnY4l5t3oDWW5SoGfLpMzex6fISrhUSIkxgqmtrSi1pnvYOgM-jFhXH_nnKwVyPDilzAEoaiuG8IHNFUTOq_yLmeIDKw-NG-VQHUvRgM3r4BQw5eIwBm3Kejq6tcKHmvju6cQXIWzavw
+        - name: 构建docker镜像
+          script: >-
+            docker build -t 
+            yxcc98.tencentcloudcr.com/yxcc/elpis-demo:${DOCKER_IMAGE_VERSION} -f ${DOCKERFILE_PATH} ${DOCKER_BUILD_CONTEXT}
+        - name: 推送镜像
+          script: >-
+            docker push
+            yxcc98.tencentcloudcr.com/yxcc/elpis-demo:${DOCKER_IMAGE_VERSION}
+
+
+            
